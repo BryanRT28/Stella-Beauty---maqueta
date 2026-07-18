@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella Beauty Studio 360 | Estudio de Belleza en Los Olivos</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Usamos Playfair Display para títulos (muy elegante) y Lato para textos -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marca: {
+                            gold: '#B9904D', /* Dorado del logo */
+                            brown: '#8B6A4F', /* Marrón cálido del banner */
+                            nude: '#E6D5C3', /* Tono piel claro / arena */
+                            light: '#F8F5F1', /* Fondo crema muy suave */
+                            dark: '#2C2A29', /* Gris muy oscuro casi negro */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        svg { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="font-sans antialiased text-marca-dark bg-marca-light">
+    
+    <!-- Navegación --> 
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-marca-nude/30 transition-all duration-300"> 
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="flex justify-between items-center py-3 relative"> <!-- Añadido 'relative' aquí -->
+                <div class="flex items-center gap-3"> 
+                <!-- LOGO CON POSICIONAMIENTO ABSOLUTO --> 
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 h-20 w-60 sm:h-24 sm:w-72 flex items-center justify-start shrink-0"> 
+                    <img src="img/logo.jpg" alt="Stella Beauty Studio" class="h-full w-full object-contain object-left"> 
+                </div>
+                    <!-- ESPACIADOR invisible para que los elementos de la derecha no se encimen -->
+                    <div class="h-14 w-48 sm:h-16 sm:w-56 invisible"></div>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="#servicios" class="text-sm font-medium text-gray-600 hover:text-marca-gold transition-colors tracking-wide">Servicios</a>
+                    <a href="#galeria" class="text-sm font-medium text-gray-600 hover:text-marca-gold transition-colors tracking-wide">Galería</a>
+                    <a href="#resultados" class="text-sm font-medium text-gray-600 hover:text-marca-gold transition-colors tracking-wide">Resultados</a>
+                    <a href="#resenas" class="text-sm font-medium text-gray-600 hover:text-marca-gold transition-colors tracking-wide">Testimonios</a>
+                    <a href="#ubicacion" class="text-sm font-medium text-gray-600 hover:text-marca-gold transition-colors tracking-wide">Ubicación</a>
+                    <a href="https://wa.me/51986993650?text=Hola,%20deseo%20agendar%20una%20cita%20en%20Stella%20Beauty%20Studio." target="_blank"
+                        class="bg-marca-dark hover:bg-black text-marca-light text-sm font-semibold py-2.5 px-6 rounded-none transition-all shadow-md tracking-wider uppercase border border-marca-dark">
+                        Agendar Cita
+                    </a>
+                </div>
+                
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-marca-dark p-3 active:scale-95 transition-transform">
+                        <!-- Agregamos pointer-events-none al SVG -->
+                        <svg class="h-7 w-7 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-marca-light transform translate-x-full transition-transform duration-300 flex flex-col hidden">
+        <div class="p-5 flex justify-between items-center border-b border-marca-nude">
+            <span class="text-2xl font-serif font-bold text-marca-gold tracking-widest">STELLA</span>
+            <button id="close-menu-btn" class="p-2 text-marca-dark hover:text-marca-gold">
+                <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="flex flex-col p-8 space-y-8 flex-grow overflow-y-auto items-center text-center">
+            <a href="#servicios" class="mobile-link text-xl font-serif text-marca-dark hover:text-marca-gold tracking-wide">Servicios Exclusivos</a>
+            <a href="#galeria" class="mobile-link text-xl font-serif text-marca-dark hover:text-marca-gold tracking-wide">Nuestra Galería</a>
+            <a href="#resultados" class="mobile-link text-xl font-serif text-marca-dark hover:text-marca-gold tracking-wide">Antes y Después</a>
+            <a href="#resenas" class="mobile-link text-xl font-serif text-marca-dark hover:text-marca-gold tracking-wide">Testimonios</a>
+            <a href="#ubicacion" class="mobile-link text-xl font-serif text-marca-dark hover:text-marca-gold tracking-wide">Ubicación</a>
+        </div>
+        <div class="p-8">
+            <a href="https://wa.me/51986993650?text=Hola,%20deseo%20agendar%20una%20cita." target="_blank"
+                class="w-full flex justify-center items-center gap-2 py-4 bg-marca-dark text-marca-light font-bold uppercase tracking-widest shadow-md">
+                Agenda tu cita (WhatsApp)
+            </a>
+        </div>
+    </div>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/51986993650?text=Hola,%20deseo%20información%20sobre%20sus%20servicios." target="_blank" class="fixed bottom-6 right-6 bg-marca-dark text-marca-nude p-4 rounded-full shadow-2xl hover:scale-105 transition-transform z-50 flex items-center justify-center border border-marca-gold/30">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.183-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.765-5.77zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
+    </a>
+
+    <main>
+        <!-- Hero Section (Estilo Editorial / Belleza) -->
+        <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-white">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-marca-nude/20 -skew-x-12 transform origin-top-right"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                    
+                    <div class="text-center lg:text-left mb-16 lg:mb-0 reveal">
+                        <span class="inline-block text-marca-gold font-bold tracking-[0.2em] uppercase text-xs mb-4">
+                            Estudio de Belleza Especializado
+                        </span>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-marca-dark leading-tight mb-6">
+                            Especialistas profesionales en realizar la <span class="italic text-marca-brown">belleza</span> ✨
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-gray-500 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                            Cuidamos cada detalle de tu imagen. Servicios exclusivos de uñas, faciales, pestañas, cejas y micropigmentación en Los Olivos.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="https://wa.me/51986993650?text=Hola,%20deseo%20reservar%20una%20cita." target="_blank"
+                                class="bg-marca-dark hover:bg-black text-marca-nude text-sm uppercase tracking-widest font-bold py-4 px-10 transition-all text-center border border-marca-dark">
+                                Reserva tu cita
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative reveal delay-200">
+                        <!-- Composición visual estilo collage -->
+                        <div class="relative h-[450px] lg:h-[550px] flex items-center justify-center">
+                            <img src="img/images.jpg" alt="Tratamiento Facial" class="absolute right-0 w-3/4 h-3/4 object-cover shadow-2xl border-4 border-white z-10 rounded-tr-[4rem] rounded-bl-[4rem]">
+                            
+                            <img src="https://images.pexels.com/photos/3997389/pexels-photo-3997389.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Extensiones de Pestañas" class="absolute left-0 top-10 w-2/5 h-2/5 object-cover shadow-xl border-4 border-white z-20 rounded-full">
+                            
+                            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="Micropigmentación de Labios" class="absolute left-10 bottom-10 w-1/2 h-1/3 object-cover shadow-xl border-4 border-white z-20">
+                            
+                            <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-marca-gold/10 rounded-full z-0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Servicios Exclusivos (DISEÑO UNIFORME BLANCO) -->
+        <section id="servicios" class="bg-marca-light py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 max-w-2xl mx-auto reveal">
+                    <span class="text-marca-gold font-bold uppercase tracking-[0.2em] text-xs mb-3 block">Servicios</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-normal text-marca-dark mb-4">Nuestra Especialidad</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+                    <!-- Nails -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal text-center group cursor-pointer shadow-sm flex flex-col justify-center">
+                        <h3 class="text-[15px] sm:text-lg font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Nails</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 sm:mt-2 font-light">Manicura impecable</p>
+                    </div>
+                    
+                    <!-- Acripie -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal delay-100 text-center group cursor-pointer shadow-sm flex flex-col justify-center">
+                        <h3 class="text-[15px] sm:text-lg font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Acripie</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 sm:mt-2 font-light">Pedicura estética</p>
+                    </div>
+                    
+                    <!-- Brows -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal delay-200 text-center group cursor-pointer shadow-sm flex flex-col justify-center">
+                        <h3 class="text-[15px] sm:text-lg font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Brows</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 sm:mt-2 font-light">Diseño de cejas</p>
+                    </div>
+
+                    <!-- Lashes -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal text-center group cursor-pointer shadow-sm flex flex-col justify-center">
+                        <h3 class="text-[15px] sm:text-lg font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Lashes</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 sm:mt-2 font-light">Pestañas perfectas</p>
+                    </div>
+
+                    <!-- Faciales -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal delay-100 text-center group cursor-pointer shadow-sm flex flex-col justify-center">
+                        <h3 class="text-[15px] sm:text-lg font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Faciales</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 sm:mt-2 font-light">Cuidado de la piel</p>
+                    </div>
+
+                    <!-- Micropigmentación -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal delay-200 text-center group cursor-pointer shadow-sm flex flex-col justify-center">
+                        <h3 class="text-[15px] sm:text-lg font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Micropigmentación</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 sm:mt-2 font-light">Labios y cejas</p>
+                    </div>
+
+                    <!-- Tratamientos Estéticos (Botox) -->
+                    <div class="col-span-2 md:col-span-3 lg:col-span-2 bg-white p-4 sm:p-6 border border-gray-100 hover:border-marca-gold transition-colors duration-300 reveal text-center group cursor-pointer flex flex-col justify-center shadow-sm">
+                        <h3 class="text-base sm:text-xl font-serif text-marca-dark group-hover:text-marca-gold transition-colors break-words">Tratamientos Estéticos</h3>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 sm:mt-2 font-light">Toxina Botulínica. Suaviza líneas de expresión previniendo arrugas para un rostro descansado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería (Instalaciones y Trabajos) -->
+        <section id="galeria" class="bg-white py-24 relative border-y border-marca-nude/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-marca-gold font-bold uppercase tracking-[0.2em] text-xs mb-3 block">Inspiración</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-normal text-marca-dark mb-4">Nuestra Galería</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 auto-rows-[150px] md:auto-rows-[250px] reveal">
+                    
+                    <div class="col-span-2 md:col-span-2 row-span-2 relative group overflow-hidden bg-marca-light">
+                        <img src="https://images.pexels.com/photos/3997389/pexels-photo-3997389.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aplicación de pestañas" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 filter brightness-95">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
+                            <span class="text-white font-serif text-xl tracking-widest drop-shadow-md">LASHES</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-span-1 md:col-span-1 row-span-1 relative group overflow-hidden bg-marca-light">
+                        <img src="https://images.pexels.com/photos/3997378/pexels-photo-3997378.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Manicura Nails" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 filter brightness-95">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
+                            <span class="text-white font-serif tracking-widest drop-shadow-md">NAILS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-span-1 md:col-span-1 row-span-1 relative group overflow-hidden bg-marca-light">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="Micropigmentación" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 filter brightness-95">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
+                            <span class="text-white font-serif tracking-widest drop-shadow-md text-xs text-center px-2">LIPS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-span-2 md:col-span-2 row-span-1 relative group overflow-hidden bg-marca-light">
+                        <img src="img/images2.jpg" alt="Tratamiento Facial" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 filter brightness-95 object-top">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
+                            <span class="text-white font-serif text-xl tracking-widest drop-shadow-md">SKINCARE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Antes y Después (Resultados Naturales Toxina) -->
+        <section id="resultados" class="bg-marca-nude/10 py-24 relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-marca-gold font-bold uppercase tracking-[0.2em] text-xs mb-3 block">Antes y Después</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-normal text-marca-dark mb-4">Resultados Naturales</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto font-light">Toxina Botulínica: Suaviza líneas de expresión logrando un rostro descansado.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+                    <!-- Caso 1 -->
+                    <div class="bg-white p-4 shadow-sm border border-marca-nude/50 reveal">
+                        <div class="flex gap-2 mb-4">
+                            <div class="w-1/2 relative">
+                                <img src="img/frente antes.png" class="w-full h-40 sm:h-56 object-cover object-top filter grayscale-[0.3]" alt="Antes Toxina Frente">
+                                <span class="absolute bottom-2 left-2 bg-marca-dark text-white text-[10px] uppercase tracking-widest px-2 py-1">Antes</span>
+                            </div>
+                            <div class="w-1/2 relative">
+                                <img src="img/frente despues.png" class="w-full h-40 sm:h-56 object-cover object-top" alt="Después Toxina Frente">
+                                <span class="absolute bottom-2 left-2 bg-marca-gold text-white text-[10px] uppercase tracking-widest px-2 py-1">Después</span>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-serif text-lg text-marca-dark">Líneas de Frente</h3>
+                        </div>
+                    </div>
+
+                    <!-- Caso 2 -->
+                    <div class="bg-white p-4 shadow-sm border border-marca-nude/50 reveal delay-100">
+                        <div class="flex gap-2 mb-4">
+                            <div class="w-1/2 relative">
+                                <img src="img/gallo antes.png" class="w-full h-40 sm:h-56 object-cover object-top filter grayscale-[0.3]" alt="Antes Patas de Gallo">
+                                <span class="absolute bottom-2 left-2 bg-marca-dark text-white text-[10px] uppercase tracking-widest px-2 py-1">Antes</span>
+                            </div>
+                            <div class="w-1/2 relative">
+                                <img src="img/gallo despues.png" class="w-full h-40 sm:h-56 object-cover object-top" alt="Después Patas de Gallo">
+                                <span class="absolute bottom-2 left-2 bg-marca-gold text-white text-[10px] uppercase tracking-widest px-2 py-1">Después</span>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-serif text-lg text-marca-dark">Patas de Gallo</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reseñas / Testimonios -->
+        <section id="resenas" class="bg-white py-24 relative border-y border-marca-nude/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-marca-gold font-bold uppercase tracking-[0.2em] text-xs mb-3 block">Testimonios</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-normal text-marca-dark mb-4">Lo que dicen nuestras clientas</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <!-- Reseña 1 -->
+                    <div class="bg-marca-light p-8 border border-marca-nude/50 text-center flex flex-col items-center">
+                        <div class="text-marca-gold mb-4 tracking-widest">★★★★★</div>
+                        <p class="text-gray-500 text-sm font-light italic mb-6">"Me hice las pestañas y cejas, quedé enamorada del resultado. Son súper detallistas y profesionales. El lugar es hermoso y relajante."</p>
+                        <h4 class="font-serif text-marca-dark">- Valeria M.</h4>
+                    </div>
+                    
+                    <!-- Reseña 2 -->
+                    <div class="bg-marca-light p-8 border border-marca-nude/50 text-center flex flex-col items-center delay-100">
+                        <div class="text-marca-gold mb-4 tracking-widest">★★★★★</div>
+                        <p class="text-gray-500 text-sm font-light italic mb-6">"Primera vez que me aplico Toxina Botulínica y tenía mucho miedo. Me explicaron todo perfecto y el resultado fue súper natural, nadie notó qué me hice pero me ven más fresca."</p>
+                        <h4 class="font-serif text-marca-dark">- Sandra T.</h4>
+                    </div>
+                    
+                    <!-- Reseña 3 -->
+                    <div class="bg-marca-light p-8 border border-marca-nude/50 text-center flex flex-col items-center delay-200">
+                        <div class="text-marca-gold mb-4 tracking-widest">★★★★★</div>
+                        <p class="text-gray-500 text-sm font-light italic mb-6">"El acripie y la manicura son de otro nivel. Los materiales que usan son de muy buena calidad porque me duran semanas intactos. 100% recomendado en Los Olivos."</p>
+                        <h4 class="font-serif text-marca-dark">- Katerine L.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicación REAL en Los Olivos -->
+        <section id="ubicacion" class="bg-marca-dark py-24 relative">
+            <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-marca-gold font-bold uppercase tracking-[0.2em] text-xs mb-3 block">Visítanos</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-normal text-marca-light mb-4">Stella Beauty Studio 360</h2>
+                </div>
+                
+                <div class="bg-white rounded-none flex flex-col md:flex-row reveal">
+                    <div class="md:w-5/12 p-10 flex flex-col justify-center bg-marca-nude/20 text-marca-dark">
+                        <div class="space-y-8">
+                            <div>
+                                <p class="font-bold text-xs uppercase tracking-widest text-marca-gold mb-2">Ubicación</p>
+                                <p class="text-base font-light">Jr. Géminis 905, Urb. Mercurio<br>Los Olivos, Lima, Perú</p>
+                                <p class="text-xs text-gray-500 mt-1 italic">Referencia: A la espalda de Plaza Vea de Av. Mayolo</p>
+                            </div>
+                            
+                            <div>
+                                <p class="font-bold text-xs uppercase tracking-widest text-marca-gold mb-2">Contacto</p>
+                                <p class="text-base font-light">986 993 650</p>
+                                <p class="text-sm font-light mt-1 break-all">stella_beauty360@hotmail.com</p>
+                            </div>
+
+                            <a href="https://wa.me/51986993650" target="_blank" class="inline-block border border-marca-dark text-marca-dark hover:bg-marca-dark hover:text-white px-6 py-2 text-sm uppercase tracking-widest font-bold transition-colors text-center w-full sm:w-auto">
+                                Enviar WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Mapa de Los Olivos -->
+                    <div class="md:w-7/12 min-h-[350px] relative">
+                        <iframe src="https://maps.google.com/maps?q=Jr.+Geminis+905,+Los+Olivos,+Lima,+Peru&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0; position:absolute; top:0; left:0; filter: grayscale(50%);" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer Editorial (MÁS LEGIBLE) -->
+    <footer class="bg-marca-dark text-gray-300 py-16 w-full border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <h2 class="font-serif font-bold text-4xl text-marca-gold tracking-widest mb-4">STELLA</h2>
+            <p class="text-base font-light tracking-[0.2em] uppercase mb-10 text-gray-400">Beauty Studio 360</p>
+            
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="https://www.facebook.com/profile.php?id=61583268218626&locale=es_LA" target="_blank" class="text-gray-300 hover:text-marca-gold transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+            
+            <div class="text-sm text-gray-400 font-light uppercase tracking-widest">
+                <p>© 2026 Stella Beauty Studio 360. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Menú Móvil
+            const btnOpen = document.getElementById('mobile-menu-btn');
+            const btnClose = document.getElementById('close-menu-btn');
+            const sidebar = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            
+            // Función para abrir el menú
+            function openMenu() {
+                sidebar.classList.remove('hidden');
+                // Pausa mínima para que el navegador quite el 'hidden' antes de moverlo
+                setTimeout(() => {
+                    sidebar.classList.remove('translate-x-full');
+                }, 20);
+            }
+
+            // Función para cerrar el menú
+            function closeMenu() {
+                sidebar.classList.add('translate-x-full');
+                // Espera a que termine la animación (300ms) para volver a poner 'hidden'
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+
+            if (btnOpen) btnOpen.addEventListener('click', openMenu);
+            if (btnClose) btnClose.addEventListener('click', closeMenu);
+            
+            // Cerrar menú al hacer clic en un enlace
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Animaciones Reveal (Scroll)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
